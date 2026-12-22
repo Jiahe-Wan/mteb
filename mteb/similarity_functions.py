@@ -29,6 +29,10 @@ _MAX_SIM_PADDING_OVERHEAD = 2
 
 
 def _use_torch_compile() -> bool:
+    import os
+
+    if os.environ.get("MTEB_DISABLE_TORCH_COMPILE", "0") == "1":
+        return False
     import torch
 
     gpu_ok = False

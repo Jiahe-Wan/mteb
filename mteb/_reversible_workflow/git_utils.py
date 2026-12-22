@@ -386,7 +386,7 @@ def create_pull_request(
             check=True,
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=20,
         )
         logger.info("Push successful")
     except subprocess.CalledProcessError as e:
